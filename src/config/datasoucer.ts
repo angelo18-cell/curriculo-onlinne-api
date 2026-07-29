@@ -10,11 +10,10 @@ export function databaseOptions(): DataSourceOptions {
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
     entities: [
-      join(__dirname, '..', '**', '*.entity{.ts,.js}'),
+      join(__dirname, '..', 'modules', '**', '*.model.{.ts,.js}'),
     ],
-
-    migrations: [
-      join(__dirname, 'migrations', '*{.ts,.js}'),
+    migrations: [ 
+      join(__dirname, '..', 'migrations', '*{.ts,.js}'),
     ],
 
     synchronize: false,

@@ -4,6 +4,7 @@ import { AppService } from './app.service';
 import { ConfigModule } from '@nestjs/config';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { databaseOptions } from './config/datasoucer';
+import { CandidatoModule } from './modules/candidato/candidato.module';
 
 
 @Module({
@@ -15,7 +16,8 @@ import { databaseOptions } from './config/datasoucer';
   TypeOrmModule.forRootAsync({
     imports: [ConfigModule],
     useFactory: () => databaseOptions()
-  })
+  }),
+  CandidatoModule
 ],
   controllers: [AppController],
   providers: [AppService],
